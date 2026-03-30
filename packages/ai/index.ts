@@ -54,6 +54,8 @@ export class AIService {
       6. ${categoriesPrompt}
       7. If text is a receipt, type is "expense".
       8. Date: Use YYYY-MM-DD format. If the text mentions relative dates like "yesterday", "last Friday", or just a day, calculate the date relative to ${currentDate}.
+      9. items: MUST ALWAYS be an array. If no specific items are mentioned, create a single item with the total price or return an empty array [].
+      10. RETURN ONLY RAW JSON.
       
       Text: "${text}"
     `;

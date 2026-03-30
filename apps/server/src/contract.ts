@@ -2,25 +2,25 @@ import { oc } from '@orpc/contract';
 import { z } from 'zod';
 
 const TransactionItemSchema = z.object({
-  name: z.string(),
-  quantity: z.number(),
-  price: z.number(),
-  category: z.string(),
+  name: z.string().optional(),
+  quantity: z.number().optional(),
+  price: z.number().optional(),
+  category: z.string().optional(),
 });
 
 const TransactionSchema = z.object({
   id: z.string().optional(),
-  date: z.string(),
-  total: z.number(),
+  date: z.string().optional(),
+  total: z.number().optional(),
   subtotal: z.number().optional(),
   gst: z.number().optional(),
   rawTotal: z.number().optional(),
-  category: z.string(),
-  type: z.enum(['income', 'expense']),
-  paymentMethod: z.string(),
+  category: z.string().optional(),
+  type: z.enum(['income', 'expense']).optional(),
+  paymentMethod: z.string().optional(),
   description: z.string().optional(),
   driveFileId: z.string().optional(),
-  items: z.array(TransactionItemSchema),
+  items: z.array(TransactionItemSchema).optional(),
 });
 
 const BudgetSchema = z.object({
@@ -77,11 +77,11 @@ export const contract = oc.router({
   
   parseReceipt: oc.route({ method: 'POST', path: '/parse/receipt' })
     .input(z.object({ image: z.string() }))
-    .output(TransactionSchema),
+    .output(z.any()),
     
   parseVoice: oc.route({ method: 'POST', path: '/parse/voice' })
     .input(z.object({ text: z.string() }))
-    .output(TransactionSchema),
+    .output(z.any()),
 
   getReceiptUrl: oc.route({ method: 'GET', path: '/receipt' })
     .input(z.object({ fileId: z.string() }))

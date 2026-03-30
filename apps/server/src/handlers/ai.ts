@@ -51,6 +51,7 @@ export const aiHandlers = {
       
       console.log('[AI] Parsing text with Gemini...');
       const parsed = await aiService.parseExpense(ocrText, existingCategories);
+      console.log('[AI] Parsed Response:', JSON.stringify(parsed, null, 2));
       
       // Calculate total from items + GST
       const calculatedSubtotal = parsed.items.reduce((sum: number, item: any) => sum + (item.price * item.quantity), 0);
@@ -87,8 +88,17 @@ export const aiHandlers = {
     try {
       const existingCategories = await Transaction.distinct('category', { userId: context.user._id });
       const parsed = await aiService.parseExpense(input.text, existingCategories);
+      
+      // Calculate total from items + GST
+      const calculatedSubtotal = (parsed.items || []).reduce((sum: number, item: any) => sum + ((item.price || 0) * (item.quantity || 1)), 0);
+      const finalTotal = calculatedSubtotal + (parsed.gst || 0);
+
       return {
         ...parsed,
+        total: parsed.total || Number(finalTotal.toFixed(2)) || parsed.rawTotal || 0,
+        subtotal: parsed.subtotal || Number(calculatedSubtotal.toFixed(2)),
+        gst: parsed.gst || 0,
+        rawTotal: parsed.rawTotal || parsed.total || finalTotal,
         type: parsed.type || 'expense',
         paymentMethod: parsed.paymentMethod || 'Cash'
       };
