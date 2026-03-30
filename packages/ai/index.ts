@@ -24,7 +24,12 @@ export class AIService {
       ? `Choose from these existing categories if they match: [${existingCategories.join(', ')}]. If none match well, create a new appropriate one.`
       : "Create an appropriate category name (e.g., Food, Transport, Shopping).";
 
+    const currentDate = new Date().toISOString().split('T')[0];
+    const dayOfWeek = new Intl.DateTimeFormat('en-US', { weekday: 'long' }).format(new Date());
+
     const prompt = `
+      Context: Today is ${dayOfWeek}, ${currentDate}.
+      
       Extract transaction information from the following text and return a JSON object with this structure:
       {
         "subtotal": number,
@@ -43,11 +48,12 @@ export class AIService {
       STRICT RULES:
       1. Item Prices: Capture the EXACT decimal value (e.g., 32.99, not 33).
       2. Quantity: Ensure the count is accurate.
-      3. rawTotal: This is the total EXACTLY as printed on the bill.
+      3. rawTotal: This is the total EXACTLY as printed on the bill or mentioned.
       4. gst: Extract any GST/Tax amount specifically mentioned. If not found, use 0.
       5. subtotal: The sum of items before tax.
       6. ${categoriesPrompt}
       7. If text is a receipt, type is "expense".
+      8. Date: Use YYYY-MM-DD format. If the text mentions relative dates like "yesterday", "last Friday", or just a day, calculate the date relative to ${currentDate}.
       
       Text: "${text}"
     `;
