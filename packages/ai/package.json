@@ -1,0 +1,13 @@
+{
+  "name": "@expensemind/ai",
+  "version": "1.0.0",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "scripts": {
+    "build": "tsc"
+  },
+  "dependencies": {
+    "tesseract.js": "^4.1.0",
+    "@google/generative-ai": "^0.1.0"
+  }
+}

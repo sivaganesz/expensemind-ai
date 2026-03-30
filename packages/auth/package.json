@@ -1,0 +1,13 @@
+{
+  "name": "@expensemind/auth",
+  "version": "1.0.0",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "scripts": {
+    "build": "tsc"
+  },
+  "dependencies": {
+    "google-auth-library": "^9.0.0",
+    "jsonwebtoken": "^9.0.0"
+  }
+}
